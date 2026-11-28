@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="الأستاذ سامر حسن">
+<title>قصة قاعدة باسكال</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: قصة مصورة ودودة، جمل قصيرة وكلمات مفتاحية بارزة لقارئ يتعب من النصوص الطويلة
+   IDEA: مجلة قصص مصورة: لوحات بإطار حبر سميك، لكل لوحة رسم وحوار وسؤال
+   PICTURE: ثمانية رسوم لشخصيات القصة وتجاربها، وغلاف للورشة
+   COLOUR and TYPE: أزرق السائل يقود، برتقالي للقوة، أصفر خفيف للكلمات المهمة؛ Lalezar للعناوين وTajawal كبير للنص
+   LAYOUT: غلاف ← شريط مشاهد ← ثمانية مشاهد ← ورقة عمل بأربعة مستويات */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e151d);--ink:light-dark(#1d2733,#e8eef4);--mute:light-dark(#566573,#a3b3c2);
+--blue:#1665c1;--blued:light-dark(#0f4a8f,#8cc4ff);--force:#f0731c;--ok:light-dark(#178a47,#4cc685);--bad:light-dark(#c62828,#ff7a7a);
+--panel:light-dark(#f2f6fa,#16202b);--line:light-dark(#1d2733,#5f7184);--key:light-dark(#fff1b8,#4a3f12);--soft:light-dark(#e6f0fb,#18283a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.9 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,.lz{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;line-height:1.25;margin:0;text-wrap:balance}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px)}
+.hero{background:var(--soft);padding:clamp(22px,4vw,48px) 0}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,58px);color:var(--blued)}
+.hero p{margin:8px 0;max-width:46ch}
+.credit{font-weight:800;color:var(--blued)}
+.cast{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.cast span{background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:0 14px;font-weight:700;font-size:17px}
+.art{border:3px solid var(--line);border-radius:20px;overflow:hidden;background:#e8f2fb;box-shadow:6px 6px 0 var(--line)}
+.art svg{display:block;width:100%;height:auto}
+nav.strip{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--panel)}
+.strip .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px}
+.strip a{flex:none;min-width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font:22px Lalezar;padding:0 10px}
+.strip a.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.strip a.ws{background:var(--force);border-color:var(--force);color:#fff}
+.scene{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:26px;align-items:start;padding:clamp(26px,4vw,48px) 0;border-bottom:2px dashed var(--panel)}
+.scene:nth-of-type(even) .art{order:2}
+.num{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--force);color:#fff;font:26px Lalezar;margin-inline-end:10px;vertical-align:middle}
+.scene h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:8px}
+.txt p{margin:0 0 10px}
+.k{background:var(--key);border-radius:6px;padding:0 5px;font-weight:800}
+.say{border:2px solid var(--line);border-radius:16px;padding:8px 14px;margin:10px 0;background:var(--bg);position:relative}
+.say b{color:var(--blued)}
+.mem{background:var(--soft);border-radius:14px;padding:10px 14px;margin:10px 0;font-weight:700}
+.mem::before{content:"تذكّر: ";color:var(--force)}
+.law{font-family:Tajawal;font-weight:800;font-size:22px;background:var(--soft);border:3px solid var(--blue);border-radius:16px;padding:12px 16px;margin:10px 0}
+.eq{direction:rtl;font:800 24px Tajawal;background:var(--panel);border-radius:14px;padding:8px 14px;display:inline-block;margin:6px 0;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.chips span{background:var(--blue);color:#fff;border-radius:999px;padding:0 14px;font-weight:700}
+.qbox{border:3px solid var(--force);border-radius:18px;padding:12px 14px;margin-top:14px}
+.qbox .qq{font-weight:800}.qbox .qq::before{content:"سؤال: ";color:var(--force)}
+.opts{display:grid;gap:8px;margin-top:8px}
+button{font:700 19px Tajawal;min-height:48px;padding:6px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:start}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--force);outline-offset:2px}
+button.right{background:color-mix(in srgb,var(--ok) 22%,var(--bg));border-color:var(--ok)}
+button.wrong{background:color-mix(in srgb,var(--bad) 16%,var(--bg));border-color:var(--bad)}
+.fbk{margin-top:8px;font-weight:700;min-height:1em}.fbk.ok{color:var(--ok)}.fbk.bad{color:var(--bad)}
+.read{font-size:16px;min-height:40px;padding:4px 12px;border-color:var(--blue);color:var(--blued);margin-bottom:8px}
+/* worksheet */
+.ws{padding:clamp(28px,4vw,52px) 0}
+.ws h2{font-size:clamp(32px,4vw,44px);color:var(--blued)}
+.lvl{border:3px solid var(--lc);border-radius:20px;margin:18px 0;overflow:hidden}
+.lvl header{background:var(--lc);color:#fff;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.lvl header h3{font-size:26px}.lvl header span{font-weight:700}
+.items{padding:6px 16px 14px}
+.it{padding:12px 0;border-bottom:1px solid var(--panel)}
+.it:last-child{border:0}
+.it .n{font:22px Lalezar;color:var(--lc);margin-inline-end:6px}
+select,input.ans{font:700 19px Tajawal;min-height:46px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:2px 10px;margin:4px 2px}
+input.ans{width:9em;direction:ltr;text-align:center}
+.mk{font-weight:800;margin-inline-start:6px}.mk.ok{color:var(--ok)}.mk.bad{color:var(--bad)}
+.model{display:none;background:var(--soft);border-radius:12px;padding:6px 12px;margin-top:6px;font-weight:700}
+.show .model,.key .model{display:block}
+.key .kk{display:inline}.kk{display:none;color:var(--ok);font-weight:800;margin-inline-start:6px}
+.lvl .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:0 16px 14px}
+.main{background:var(--blue);color:#fff;border-color:var(--blue)}
+.result{border:3px solid var(--line);border-radius:18px;padding:16px;margin-top:18px;background:var(--panel)}
+.result b{font-family:Lalezar;font-size:26px;font-weight:400}
+footer{text-align:center;color:var(--mute);font-weight:700;padding:22px;font-size:16px}
+@media(max-width:820px){.hgrid,.scene{grid-template-columns:minmax(0,1fr)}.scene:nth-of-type(even) .art{order:0}body{font-size:19px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap hgrid">
+ <div>
+  <h1>حامد ومحمد في ورشة العم أبي عادل</h1>
+  <p>قصة مصورة نتعلم فيها <span class="k">قاعدة باسكال</span>: كيف ترفع يد واحدة سيارة كاملة؟</p>
+  <div class="cast"><span>حامد</span><span>محمد</span><span>العم أبو عادل، الميكانيكي</span></div>
+  <p style="color:var(--mute);font-size:17px">علوم الصف الثامن · اقرأ المشهد، انظر إلى الصورة، ثم أجب عن السؤال.</p>
+  <p class="credit">إعداد: الأستاذ سامر حسن</p>
+ </div>
+ <div class="art" id="cover"></div>
+</div></header>
+<nav class="strip" aria-label="المشاهد"><div class="wrap" id="strip"></div></nav>
+<main class="wrap" id="scenes"></main>
+
+<section class="ws" id="worksheet"><div class="wrap">
+ <h2>ورقة العمل: ماذا فهمت من القصة؟</h2>
+ <p>أربعة مستويات تبدأ من السهل. أجب، ثم اضغط «تحقّق من إجاباتي» في آخر كل مستوى.</p>
+ <div class="row" style="display:flex;gap:10px;flex-wrap:wrap"><button id="keyBtn" type="button">مفتاح الإجابات للمعلم</button></div>
+ <div id="levels"></div>
+ <div class="result" id="result" aria-live="polite"><b>نتيجتي</b><div id="resTxt">ابدأ بالمستوى الأول.</div></div>
+</div></section>
+<footer>قصة قاعدة باسكال المصورة · علوم الصف الثامن · إعداد الأستاذ سامر حسن</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const INK='#1d2733',SK='#f1c6a0',OR='#f0731c',BL='#2f86e0',GR='#1fa463';
+/* ---------- drawing helpers ---------- */
+function T(x,y,s,txt,o={}){return `<text x="${x}" y="${y}" font-size="${s}" text-anchor="${o.a||'middle'}" font-weight="${o.w||800}" fill="${o.c||INK}" font-family="Tajawal">${txt}</text>`;}
+function arrow(x1,y1,x2,y2,c,w){const a=Math.atan2(y2-y1,x2-x1),h=w*2.4,bx=x2-Math.cos(a)*h,by=y2-Math.sin(a)*h,px=Math.sin(a)*w*1.4,py=-Math.cos(a)*w*1.4;
+ return `<line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><path d="M${x2} ${y2}L${bx+px} ${by+py}L${bx-px} ${by-py}Z" fill="${c}"/>`;}
+function person(x,y,o){
+ const s=o.s||1,sh=o.shirt||'#2f86e0',pa=o.pants||'#33415c',un=o.uncle;
+ const la=o.la||[-20,-42],ra=o.ra||[20,-42],arm=(sx,[ex,ey],c)=>`<line x1="${sx}" y1="-68" x2="${ex}" y2="${ey}" stroke="${c}" stroke-width="7" stroke-linecap="round"/><circle cx="${ex}" cy="${ey}" r="4" fill="${SK}"/>`;
+ const m=o.mood||'smile',mouth=m==='wow'?`<ellipse cx="0" cy="-83.5" rx="2.6" ry="3.6" fill="#7a2b2b"/>`:m==='think'?`<path d="M-4 -84H4" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/>`:m==='big'?`<path d="M-6 -86Q0 -78 6 -86Z" fill="#7a2b2b"/>`:`<path d="M-5 -85.5Q0 -81.5 5 -85.5" stroke="${INK}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+ let body=un?`<rect x="-15" y="-75" width="30" height="40" rx="9" fill="#2f5d9e"/><rect x="-8" y="-72" width="16" height="12" rx="2" fill="#244a80"/>`:`<rect x="-15" y="-75" width="30" height="40" rx="10" fill="${sh}"/>`;
+ if(o.camo)body+=`<path d="M-11 -66q4-3 8 0t2 6q-5 2-9-1zM3 -56q5-2 8 1t-1 6q-5 1-7-2zM-9 -48q3-2 6 0t0 5q-4 1-6-1z" fill="#b5a07c"/><path d="M4 -70q3-1 5 1t-1 4q-3 0-4-2zM-4 -60q2-1 4 1q0 3-3 3z" fill="#efe6d2"/>`;
+ if(o.hood)body+=`<path d="M-12 -74Q0 -64 12 -74" stroke="rgba(0,0,0,.28)" stroke-width="3" fill="none"/><path d="M-3 -70V-60M3 -70V-60" stroke="rgba(255,255,255,.55)" stroke-width="1.4"/><path d="M-10 -50H10L8 -40H-8Z" fill="rgba(0,0,0,.14)"/>`;
+ let head=`<circle cx="0" cy="-92" r="15" fill="${SK}"/>`;
+ if(o.hijab)head=`<path d="M-19 -91Q-23 -64 -15 -64H15Q23 -64 19 -91Z" fill="${o.hijab}"/><circle cx="0" cy="-92" r="19" fill="${o.hijab}"/><circle cx="0" cy="-90" r="12.5" fill="${SK}"/>`;
+ else if(un)head+=`<path d="M-15 -95Q-15 -110 0 -110Q15 -110 15 -95Z" fill="${OR}"/><rect x="-1" y="-98" width="23" height="4" rx="2" fill="${OR}"/><path d="M-7 -86Q0 -90 7 -86Q0 -83 -7 -86Z" fill="#3b2a20"/>`;
+ else if(o.wavy)head+=`<path d="M-16 -92Q-19 -104 -10 -110Q-4 -115 2 -112Q9 -116 14 -109Q20 -102 16 -92Q13 -100 7 -101Q3 -97 -2 -101Q-8 -98 -11 -102Q-14 -98 -16 -92Z" fill="#2a1c14"/>`;
+ else head+=`<path d="M-15 -93Q-16 -110 0 -110Q16 -110 15 -93Q8 -103 0 -102Q-8 -103 -15 -93Z" fill="#3b2414"/>`;
+ const eyes=m==='big'?`<path d="M-7 -92Q-5 -95 -3 -92M3 -92Q5 -95 7 -92" stroke="${INK}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`:`<circle cx="-5" cy="-93" r="1.9" fill="${INK}"/><circle cx="5" cy="-93" r="1.9" fill="${INK}"/>`;
+ return `<g transform="translate(${x},${y}) scale(${o.flip?-s:s},${s})"><ellipse cx="0" cy="0" rx="20" ry="3.5" fill="rgba(0,0,0,.15)"/><rect x="-10" y="-40" width="8" height="38" rx="3" fill="${pa}"/><rect x="2" y="-40" width="8" height="38" rx="3" fill="${pa}"/><rect x="-13" y="-5" width="12" height="5" rx="2" fill="${INK}"/><rect x="1" y="-5" width="12" height="5" rx="2" fill="${INK}"/>${body}${arm(-13,la,un?'#2f5d9e':sh)}${arm(13,ra,un?'#2f5d9e':sh)}<rect x="-4" y="-79" width="8" height="6" fill="${SK}"/>${head}${eyes}${mouth}</g>`;}
+const hamed=(x,y,o={})=>person(x,y,{shirt:'#d8c9ab',pants:'#a8916a',hood:true,camo:true,...o});
+const mohammad=(x,y,o={})=>person(x,y,{shirt:'#7a2430',pants:'#a8916a',hood:true,wavy:true,...o,s:(o.s||1)*1.06});
+const uncle=(x,y,o={})=>person(x,y,{uncle:true,pants:'#24365e',s:1.15,...o});
+function car(x,y,s,c){return `<g transform="translate(${x},${y}) scale(${s})"><path d="M4 36Q3 26 14 24L34 21L47 10Q51 7 59 7H80Q88 7 93 12L103 21Q115 23 116 31V36Z" fill="${c}"/><path d="M50 12Q53 10 59 10H67V21H38Z" fill="#cde7fb"/><path d="M71 10H80Q86 10 89 14L95 21H71Z" fill="#cde7fb"/><path d="M12 27H110" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><circle cx="28" cy="39" r="9" fill="#1d2329"/><circle cx="28" cy="39" r="4" fill="#c9d1d9"/><circle cx="94" cy="39" r="9" fill="#1d2329"/><circle cx="94" cy="39" r="4" fill="#c9d1d9"/></g>`;}
+const SV=(inner,bg)=>`<svg viewBox="0 0 400 260" role="img"><rect width="400" height="260" fill="${bg||'#e8f2fb'}"/>${inner}</svg>`;
+const floor=`<rect y="222" width="400" height="38" fill="#cdd6e0"/><path d="M0 226H400" stroke="#f2c200" stroke-width="3" stroke-dasharray="14 10"/>`;
+function lift(cx,top){return `<rect x="${cx-5}" y="${top}" width="10" height="${205-top}" fill="#8a96a3"/><rect x="${cx-85}" y="${top-6}" width="170" height="8" rx="3" fill="#5e6873"/><rect x="${cx-20}" y="196" width="40" height="26" rx="4" fill="${BL}" stroke="#4f5a66" stroke-width="3"/>`;}
+function syringe(x,y,len,h,fillTo,plX,liquid,dots){let s=`<rect x="${x}" y="${y}" width="${len}" height="${h}" rx="6" fill="#ffffff" stroke="#4f5a66" stroke-width="3"/>`;
+ if(liquid)s+=`<rect x="${x+3}" y="${y+3}" width="${fillTo-x-3}" height="${h-6}" rx="4" fill="${BL}" opacity=".75"/>`;
+ if(dots)for(let i=0;i<dots;i++)s+=`<circle cx="${x+8+(i*13)%(fillTo-x-14)}" cy="${y+9+((i*7)%(h-16))}" r="2.6" fill="#7aa7d6"/>`;
+ s+=`<rect x="${plX}" y="${y+2}" width="8" height="${h-4}" fill="#4f5a66"/><rect x="${plX+8}" y="${y+h/2-4}" width="${x+len+40-plX}" height="8" fill="#8a96a3"/><rect x="${x+len+40}" y="${y-4}" width="8" height="${h+8}" rx="2" fill="#4f5a66"/><rect x="${x-18}" y="${y+h/2-5}" width="18" height="10" fill="#4f5a66"/>`;return s;}
+
+/* ---------- scenes ---------- */
+const coverArt=SV(`<rect width="400" height="222" fill="#dfe9f3"/><rect x="20" y="30" width="110" height="70" rx="6" fill="#c7d6e6"/><rect x="270" y="30" width="110" height="70" rx="6" fill="#c7d6e6"/>${T(200,40,22,'ورشة أبي عادل',{c:'#0f4a8f'})}${floor}${lift(200,140)}${car(128,92,1.2,'#e23b3b')}${mohammad(62,226,{mood:'big'})}${hamed(112,226,{mood:'big',ra:[26,-100]})}${uncle(320,226,{mood:'big',la:[-28,-60]})}`);
+const S=[
+{t:'سيارة ثقيلة… ويد واحدة!',art:SV(`<rect width="400" height="222" fill="#dfe9f3"/>${floor}${lift(120,120)}${car(50,68,1.2,'#e23b3b')}${arrow(120,56,120,20,'#ffffff',0)}${arrow(120,22,120,58,OR,5)}${T(178,30,15,'وزنها 10000 نيوتن',{c:OR})}<rect x="208" y="196" width="26" height="26" rx="3" fill="#d23c2f"/><line x1="221" y1="196" x2="248" y2="170" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><path d="M140 214H208" stroke="${INK}" stroke-width="4"/>${uncle(262,226,{la:[-14,-50],mood:'smile'})}${hamed(328,226,{mood:'wow',s:.88})}${mohammad(372,226,{mood:'wow',s:.85})}${T(328,108,30,'؟',{c:OR})}${T(172,180,13,'يد واحدة!',{c:'#0f4a8f'})}`),
+ p:['ذهب حامد وصديقه محمد إلى ورشة العم أبي عادل.','رأيا سيارة وزنها <span class="k">10000 نيوتن</span> ترتفع إلى الأعلى.','والعجيب أن العم كان يضغط ذراعاً صغيرة <span class="k">بيد واحدة</span>!'],
+ say:[['حامد','كيف ترفع هذه السيارة الثقيلة بيدك يا عمي؟!'],['العم أبو عادل','السر في الزيت الذي داخل الرافعة. تعالوا نكتشفه معاً.']],
+ mem:'ذراع صغيرة + زيت داخل الرافعة = سيارة ترتفع.',
+ q:'ما الذي يساعد العم على رفع السيارة؟',o:['عضلات قوية جداً','الزيت داخل الرافعة','حبل طويل'],a:1,f:'صحيح! الزيت داخل الرافعة هو السر، وسنعرف لماذا.'},
+{t:'الإصبع والدبوس: ما الضغط؟',art:SV(`<line x1="200" y1="20" x2="200" y2="240" stroke="#9fb3c8" stroke-width="2" stroke-dasharray="6 6"/><circle cx="100" cy="150" r="52" fill="#e23b3b"/><path d="M80 98Q100 112 120 98" fill="#e8f2fb"/><rect x="86" y="40" width="28" height="64" rx="14" fill="${SK}"/>${arrow(60,40,60,92,OR,5)}${T(100,226,16,'إصبع: مساحة كبيرة')}${T(100,250,15,'ضغط قليل ← لا ينفجر',{c:GR})}<line x1="300" y1="40" x2="300" y2="104" stroke="#5e6873" stroke-width="3"/><circle cx="300" cy="38" r="6" fill="#f2a900"/>${arrow(338,40,338,92,OR,5)}<path d="M300 110L312 132L338 126L322 148L344 166L316 168L310 196L296 172L270 186L280 160L256 146L284 140L276 116Z" fill="#ffb347"/><path d="M300 126L307 140L322 138L312 150L324 160L308 160L304 176L296 162L282 168L288 154L274 146L290 142L286 130Z" fill="#e23b3b"/>${T(300,226,16,'دبوس: مساحة صغيرة')}${T(300,250,15,'ضغط كبير ← انفجر!',{c:'#c62828'})}${T(200,18,15,'القوة نفسها في الحالتين',{c:OR})}`,'#f4f8fc'),
+ p:['أعطى العم محمداً بالوناً. ضغط عليه <span class="k">بإصبعه</span> فلم ينفجر.','ثم ضغط عليه <span class="k">بدبوس</span> بالقوة نفسها… فانفجر!','رأس الدبوس صغير جداً. كلما <span class="k">صغرت المساحة</span> زاد <span class="k">الضغط</span>.'],
+ eq:'الضغط = القوة ÷ المساحة',extra:'وحدة الضغط: <span class="k">الباسكال</span>، وهو نيوتن لكل متر مربع.',
+ q:'لماذا انفجر البالون مع الدبوس؟',o:['لأن القوة كانت أكبر','لأن المساحة صغيرة فالضغط كبير','لأن الدبوس ثقيل'],a:1,f:'أحسنت! القوة نفسها، لكن المساحة الصغيرة تجعل الضغط كبيراً.'},
+{t:'هل ينضغط الماء؟',art:SV(`${T(200,32,17,'محقن فيه هواء، وفتحته مسدودة')}${syringe(70,48,220,44,170,170,false,14)}<circle cx="58" cy="70" r="11" fill="${SK}"/>${arrow(360,70,322,70,OR,5)}${T(140,118,16,'الهواء ينضغط ← المكبس تحرّك',{c:'#0f4a8f'})}${T(200,152,17,'محقن فيه ماء، وفتحته مسدودة')}${syringe(70,166,220,44,284,284,true,0)}<circle cx="58" cy="188" r="11" fill="${SK}"/>${arrow(372,188,346,188,OR,5)}${T(170,236,16,'الماء لا ينضغط ← المكبس لم يتحرك',{c:'#0f4a8f'})}`,'#f4f8fc'),
+ p:['أخذ حامد محقناً فيه <span class="k">هواء</span>، وسدّ فتحته بإصبعه، ودفع المكبس.','تحرّك المكبس! فالهواء <span class="k">ينضغط</span>.','ثم جرّب محقناً فيه <span class="k">ماء</span>: لم يتحرك المكبس تقريباً. الماء <span class="k">لا ينضغط</span>.'],
+ mem:'السوائل لا تنضغط، لذلك تنقل الضغط كاملاً.',
+ q:'لماذا نضع زيتاً لا هواءً في الرافعة؟',o:['لأن الزيت لا ينضغط فينقل الضغط كاملاً','لأن لون الزيت جميل','لأن الهواء أثقل من الزيت'],a:0,f:'ممتاز! الزيت سائل لا ينضغط، فينقل الضغط كله.'},
+{t:'الكيس المثقوب',art:SV(`<path d="M120 120Q118 76 160 70Q200 64 240 70Q282 76 280 120Q284 186 236 196Q200 202 164 196Q116 186 120 120Z" fill="${BL}" opacity=".85"/><path d="M146 90Q170 78 196 80" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5"/>${[[200,66,0],[118,132,0],[282,132,0],[200,200,0],[136,90,0],[264,90,0],[140,182,0],[260,182,0]].map(([x,y],i,arr)=>{const cx=200,cy=134,dx=x-cx,dy=y-cy,l=Math.hypot(dx,dy),ex=x+dx/l*38,ey=y+dy/l*38;return i===0?'':`<line x1="${x}" y1="${y}" x2="${ex}" y2="${ey}" stroke="#4aa8ff" stroke-width="6" stroke-linecap="round" stroke-dasharray="9 6"/><circle cx="${x}" cy="${y}" r="4" fill="#fff" stroke="#4f5a66" stroke-width="1.5"/>`;}).join('')}<ellipse cx="200" cy="50" rx="34" ry="13" fill="${SK}"/>${arrow(200,6,200,36,OR,6)}${T(305,30,16,'ضغط من الأعلى فقط',{c:OR})}${T(200,252,16,'الماء خرج من كل الثقوب بالقوة نفسها')}`,'#f4f8fc'),
+ p:['ملأ محمد كيساً بالماء، وثقبه العم من الأسفل والجانبين.','ضغط محمد على الكيس <span class="k">من مكان واحد فقط</span>…','فخرج الماء من <span class="k">كل الثقوب</span>، وبالقوة <span class="k">نفسها</span>!'],
+ mem:'الضغط في السائل المحصور ينتقل إلى كل الاتجاهات بالتساوي.',
+ q:'ضغط محمد من الأعلى فقط. من أين خرج الماء؟',o:['من الثقوب السفلية فقط','من كل الثقوب بالتساوي','لم يخرج الماء'],a:1,f:'صحيح! الضغط انتقل إلى كل الاتجاهات بالتساوي.'},
+{t:'قاعدة باسكال',art:SV(`<rect width="400" height="222" fill="#dfe9f3"/>${floor}<rect x="40" y="70" width="200" height="140" rx="12" fill="#ffffff" stroke="#4f5a66" stroke-width="4"/><rect x="46" y="96" width="188" height="108" rx="8" fill="${BL}" opacity=".8"/><rect x="110" y="40" width="60" height="58" fill="#ffffff" stroke="#4f5a66" stroke-width="4"/><rect x="114" y="84" width="52" height="12" fill="#5e6873"/>${arrow(140,10,140,78,OR,6)}${[0,45,90,135,180,225,270,315].map(d=>{const r=d*Math.PI/180;return arrow(140+Math.cos(r)*12,150+Math.sin(r)*12,140+Math.cos(r)*44,150+Math.sin(r)*44,'#ffffff',4);}).join('')}${T(140,244,16,'سائل محصور في إناء مغلق')}${uncle(318,222,{ra:[-34,-74],flip:true,mood:'smile'})}${T(322,34,16,'الضغط ينتقل',{c:'#0f4a8f'})}${T(322,55,16,'بالتساوي',{c:'#0f4a8f'})}${T(322,76,16,'في كل الاتجاهات',{c:'#0f4a8f'})}`),
+ p:['قال العم: «ما رأيتموه اكتشفه العالِم الفرنسي <span class="k">بليز باسكال</span> قبل أكثر من 350 سنة.»','وسُمّيت القاعدة باسمه: <span class="k">قاعدة باسكال</span>.'],
+ law:'إذا أثّر ضغط في سائل محصور في إناء مغلق، فإن الضغط ينتقل بالتساوي إلى جميع أجزاء السائل، وفي الاتجاهات جميعها.',
+ chips:['سائل محصور','ينتقل','بالتساوي','كل الاتجاهات'],
+ q:'أكمل: ينتقل الضغط في السائل المحصور ……… وفي جميع الاتجاهات.',o:['بالتساوي','إلى الأسفل فقط','ببطء شديد'],a:0,f:'رائع! هذه هي قاعدة باسكال.'},
+{t:'محقن صغير يرفع كتاباً',art:SV(`${floor}<rect x="78" y="104" width="30" height="104" rx="4" fill="#ffffff" stroke="#4f5a66" stroke-width="3"/><rect x="81" y="150" width="24" height="56" fill="${BL}" opacity=".8"/><rect x="80" y="142" width="26" height="8" fill="#5e6873"/><rect x="89" y="96" width="8" height="46" fill="#8a96a3"/>${arrow(93,48,93,92,OR,4)}${T(93,40,15,'قوة صغيرة',{c:OR})}<path d="M93 208V216H300V208" stroke="${BL}" stroke-width="8" fill="none"/><rect x="250" y="128" width="100" height="80" rx="6" fill="#ffffff" stroke="#4f5a66" stroke-width="3"/><rect x="253" y="140" width="94" height="66" fill="${BL}" opacity=".8"/><rect x="252" y="130" width="96" height="10" fill="#5e6873"/><rect x="264" y="98" width="72" height="30" rx="3" fill="#f2a900"/><rect x="264" y="98" width="72" height="7" fill="#d48f00"/>${T(300,121,13,'كتاب',{c:INK})}${arrow(372,190,372,104,GR,6)}${T(358,88,15,'قوة كبيرة',{c:GR})}${T(190,170,16,'الضغط نفسه',{c:'#0f4a8f'})}${T(190,192,15,'في المحقنين',{c:'#0f4a8f'})}${hamed(40,222,{s:.8,ra:[30,-80],mood:'smile'})}`,'#f4f8fc'),
+ p:['وصل العم محقناً <span class="k">صغيراً</span> بمحقن <span class="k">كبير</span> بأنبوب فيه ماء، ووضع كتاباً على المحقن الكبير.','دفع حامد المحقن الصغير بقوة خفيفة… فارتفع الكتاب!','الضغط <span class="k">متساوٍ</span> في المحقنين، لكن مساحة المكبس الكبير أكبر، <span class="k">فالقوة عليه أكبر</span>.'],
+ eq:'ق١ ÷ م١ = ق٢ ÷ م٢',extra:'ق: القوة، م: المساحة. الرقم ١ للمكبس الصغير، والرقم ٢ للمكبس الكبير.',
+ q:'أين تكون القوة أكبر؟',o:['عند المكبس الصغير','عند المكبس الكبير','القوة متساوية عند المكبسين'],a:1,f:'صحيح! الضغط متساوٍ، لكن القوة أكبر عند المكبس الكبير لأن مساحته أكبر.'},
+{t:'سرّ الرافعة بالأرقام',art:SV(`${floor}<rect x="60" y="70" width="28" height="152" rx="3" fill="#ffffff" stroke="#4f5a66" stroke-width="3"/><rect x="63" y="130" width="22" height="90" fill="${BL}" opacity=".85"/><rect x="62" y="122" width="24" height="8" fill="#5e6873"/>${arrow(74,64,74,116,OR,4)}${T(74,56,14,'ق١ = 100 نيوتن',{c:OR})}${T(152,170,14,'م١ = 10 سم²')}<path d="M88 206H220" stroke="${BL}" stroke-width="22"/><rect x="220" y="118" width="150" height="104" rx="4" fill="#ffffff" stroke="#4f5a66" stroke-width="3"/><rect x="223" y="128" width="144" height="92" fill="${BL}" opacity=".85"/><rect x="222" y="118" width="146" height="10" fill="#5e6873"/>${car(236,74,.98,'#e23b3b')}${arrow(392,170,392,90,GR,5)}${T(295,148,14,'م٢ = 1000 سم²',{c:'#ffffff'})}${T(295,172,14,'ق٢ = 10000 نيوتن',{c:'#ffffff'})}${T(200,22,15,'المكبس الصغير يتحرك 10 سم',{c:'#0f4a8f'})}${T(300,48,15,'السيارة ترتفع 0.1 سم',{c:GR})}`,'#f4f8fc'),
+ p:['في رافعة العم: مساحة المكبس الصغير <span class="k">10 سم²</span>، ومساحة الكبير <span class="k">1000 سم²</span>، أي أكبر <span class="k">100 مرة</span>.','يضغط العم بقوة <span class="k">100 نيوتن</span>، فتصبح القوة على المكبس الكبير: 100 × 100 = <span class="k">10000 نيوتن</span>. هذا وزن السيارة!','لكن المكبس الصغير يتحرك مسافة <span class="k">كبيرة</span>، والسيارة ترتفع مسافة <span class="k">صغيرة</span>. لذلك يضخّ العم مرات كثيرة.'],
+ mem:'نربح في القوة، ونخسر في المسافة.',
+ q:'إذا ضغط العم بقوة 50 نيوتن على الرافعة نفسها، فكم تكون القوة على المكبس الكبير؟',o:['500 نيوتن','5000 نيوتن','50000 نيوتن'],a:1,f:'ممتاز! 50 × 100 = 5000 نيوتن.'},
+{t:'قاعدة باسكال في كل مكان',art:SV(`<rect width="400" height="260" fill="#f4f8fc"/>${T(200,30,17,'الفرامل الهيدروليكية في السيارة')}<path d="M40 150L64 96" stroke="#4f5a66" stroke-width="6" stroke-linecap="round"/><rect x="52" y="86" width="28" height="12" rx="4" fill="#4f5a66" transform="rotate(-24 66 92)"/><path d="M8 82Q30 72 54 84L60 100Q30 104 12 98Z" fill="${INK}"/>${arrow(20,50,40,76,OR,4)}${T(40,174,13,'الدواسة')}<rect x="84" y="118" width="56" height="22" rx="4" fill="#ffffff" stroke="#4f5a66" stroke-width="3"/><rect x="87" y="121" width="50" height="16" fill="#f2a900" opacity=".85"/>${T(112,162,13,'مكبس صغير')}<path d="M140 129H260V150" stroke="#f2a900" stroke-width="7" fill="none"/>${T(200,118,13,'زيت الفرامل',{c:'#b07800'})}<circle cx="300" cy="190" r="50" fill="#1d2329"/><circle cx="300" cy="190" r="32" fill="#9aa4ad"/><circle cx="300" cy="190" r="10" fill="#5e6873"/><rect x="246" y="150" width="34" height="44" rx="6" fill="#d23c2f"/>${T(214,214,13,'مكبس أكبر',{a:'middle'})}${T(214,232,13,'عند العجلة',{a:'middle'})}${hamed(372,250,{s:.72,mood:'big',ra:[22,-100]})}`),
+ p:['في طريق العودة، ضغط الأب على <span class="k">دواسة الفرامل</span> فتوقفت السيارة.','قال حامد: «هذه قاعدة باسكال!» القدم تضغط على <span class="k">مكبس صغير</span>، فينتقل الضغط عبر <span class="k">زيت الفرامل</span> إلى مكابس أكبر عند العجلات.','ونجد القاعدة أيضاً في <span class="k">الجك</span> و<span class="k">كرسي طبيب الأسنان</span> و<span class="k">الحفّارات</span>.'],
+ q:'ماذا يحدث لو دخل هواء إلى زيت الفرامل؟',o:['تصبح الفرامل أقوى','تضعف الفرامل لأن الهواء ينضغط','لا يتغير شيء'],a:1,f:'صحيح! الهواء ينضغط فيضيع جزء من الضغط، وتضعف الفرامل.'}
+];
+$('cover').innerHTML=coverArt;
+$('strip').innerHTML=S.map((s,i)=>`<a href="#s${i+1}" id="nav${i}" aria-label="المشهد ${i+1}">${i+1}</a>`).join('')+'<a class="ws" href="#worksheet">ورقة العمل</a>';
+$('scenes').innerHTML=S.map((s,i)=>`<section class="scene" id="s${i+1}"><div class="art">${s.art}</div><div class="txt">
+<h2><span class="num">${i+1}</span>${s.t}</h2><button class="read hide" type="button" data-r="${i}">اقرأ لي المشهد</button>
+${s.p.map(x=>`<p>${x}</p>`).join('')}
+${s.say?s.say.map(([w,x])=>`<div class="say"><b>${w}:</b> «${x}»</div>`).join(''):''}
+${s.law?`<div class="law">${s.law}</div>`:''}${s.chips?`<div class="chips">${s.chips.map(c=>`<span>${c}</span>`).join('')}</div>`:''}
+${s.eq?`<div class="eq">${s.eq}</div>`:''}${s.extra?`<p>${s.extra}</p>`:''}${s.mem?`<div class="mem">${s.mem}</div>`:''}
+<div class="qbox" data-i="${i}"><div class="qq">${s.q}</div><div class="opts">${s.o.map((o,j)=>`<button type="button" data-j="${j}">${o}</button>`).join('')}</div><div class="fbk" aria-live="polite"></div></div>
+</div></section>`).join('');
+const solved=new Set();
+$('scenes').addEventListener('click',e=>{
+ const r=e.target.closest('.read');if(r){speak(+r.dataset.r);return;}
+ const b=e.target.closest('.qbox button');if(!b)return;const box=b.closest('.qbox'),i=+box.dataset.i,s=S[i],j=+b.dataset.j,fb=box.querySelector('.fbk');
+ if(j===s.a){box.querySelectorAll('button').forEach(x=>x.disabled=true);b.classList.add('right');fb.className='fbk ok';fb.textContent=s.f;solved.add(i);$('nav'+i).classList.add('done');}
+ else{b.classList.add('wrong');b.disabled=true;fb.className='fbk bad';fb.textContent='ليست هذه. اقرأ المشهد مرة أخرى وانظر إلى الصورة، ثم جرّب.';}
+});
+/* read aloud when an Arabic voice exists */
+let arVoice=null;
+function findVoice(){try{arVoice=speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang))||null;}catch(e){arVoice=null;}document.querySelectorAll('.read').forEach(b=>b.classList.toggle('hide',!arVoice));}
+function speak(i){try{speechSynthesis.cancel();const d=document.createElement('div');d.innerHTML=S[i].t+'. '+S[i].p.join(' ')+(S[i].law?' '+S[i].law:'')+(S[i].mem?' تذكّر: '+S[i].mem:'');const u=new SpeechSynthesisUtterance(d.textContent);u.voice=arVoice;u.lang=arVoice.lang;u.rate=.85;speechSynthesis.speak(u);}catch(e){}}
+try{if('speechSynthesis' in window){findVoice();speechSynthesis.addEventListener('voiceschanged',findVoice);}}catch(e){}
+
+/* ---------- worksheet ---------- */
+const L=[
+ {h:'المستوى الأول: أتذكّر',sub:'سهل',c:'#1fa463',it:[
+  {k:'sel',q:'الضغط = {0} ÷ {1}',o:[['القوة','المساحة','الوزن'],['القوة','المساحة','السرعة']],a:[0,1]},
+  {k:'sel',q:'وحدة قياس الضغط هي {0}.',o:[['النيوتن','الباسكال','المتر']],a:[1]},
+  {k:'sel',q:'السوائل {0}.',o:[['تنضغط بسهولة','لا تنضغط تقريباً']],a:[1]},
+  {k:'sel',q:'القاعدة التي تعلمناها في القصة سُمّيت باسم العالِم {0}.',o:[['نيوتن','باسكال','أرخميدس']],a:[1]}]},
+ {h:'المستوى الثاني: أفهم',sub:'متوسط',c:'#1665c1',it:[
+  {k:'sel',q:'الضغط في السائل المحصور ينتقل إلى الأسفل فقط. {0}',o:[['صح','خطأ']],a:[1]},
+  {k:'sel',q:'في المكبس الهيدروليكي يكون الضغط متساوياً عند المكبسين. {0}',o:[['صح','خطأ']],a:[0]},
+  {k:'sel',q:'التطبيق الذي لا يعمل بقاعدة باسكال هو {0}.',o:[['الفرامل الهيدروليكية','الجك','كرسي طبيب الأسنان','البكرة على بئر الماء']],a:[3]},
+  {k:'open',q:'فسّر بجملة واحدة: لماذا ينفجر البالون بالدبوس ولا ينفجر بالإصبع؟',m:'لأن مساحة رأس الدبوس صغيرة جداً، فيكون الضغط كبيراً مع أن القوة نفسها.'}]},
+ {h:'المستوى الثالث: أطبّق',sub:'أصعب',c:'#f0731c',it:[
+  {k:'num',q:'قوة مقدارها 200 نيوتن تؤثر في مساحة 0.5 م². احسب الضغط.',u:'باسكال',a:400,m:'الضغط = 200 ÷ 0.5 = 400 باسكال'},
+  {k:'num',q:'مكبس هيدروليكي: م١ = 5 سم²، م٢ = 500 سم²، ق١ = 40 نيوتن. احسب ق٢.',u:'نيوتن',a:4000,m:'م٢ أكبر من م١ بـ 100 مرة، إذن ق٢ = 40 × 100 = 4000 نيوتن'},
+  {k:'num',q:'حِمل وزنه 6000 نيوتن على مكبس مساحته 600 سم². ما القوة اللازمة على مكبس صغير مساحته 10 سم²؟',u:'نيوتن',a:100,m:'ق١ = 6000 × 10 ÷ 600 = 100 نيوتن'}]},
+ {h:'المستوى الرابع: أفكّر',sub:'تحدٍّ',c:'#8b5cf6',it:[
+  {k:'open',q:'أراد مهندس أن يرفع حملاً أثقل بالقوة نفسها. اقترح طريقتين لتعديل الرافعة.',m:'1) نكبّر مساحة المكبس الكبير. 2) نصغّر مساحة المكبس الصغير.'},
+  {k:'num',q:'تحرك المكبس الصغير 30 سم، ومساحة المكبس الكبير 50 ضعفاً لمساحة الصغير. كم سنتيمتراً يرتفع المكبس الكبير؟',u:'سم',a:0.6,m:'30 ÷ 50 = 0.6 سم، فنربح في القوة ونخسر في المسافة.'},
+  {k:'open',q:'لماذا يضغط العم أبو عادل على ذراع الرافعة مرات كثيرة حتى ترتفع السيارة؟',m:'لأن السيارة ترتفع مسافة صغيرة جداً في كل ضغطة، فالمكبس الكبير يتحرك أقل بكثير من المكبس الصغير.'}]}
+];
+let n=0;
+$('levels').innerHTML=L.map((l,li)=>`<div class="lvl" id="L${li}" style="--lc:${l.c}"><header><h3>${l.h}</h3><span>${l.sub}</span></header><div class="items">${l.it.map(it=>{n++;
+ let body=it.q;if(it.k==='sel')body=it.q.replace(/\{(\d)\}/g,(_,g)=>`<select aria-label="اختر"><option value="">اختر…</option>${it.o[+g].map((o,j)=>`<option value="${j}">${o}</option>`).join('')}</select><span class="kk">${it.o[+g][it.a[+g]]}</span>`);
+ if(it.k==='num')body+=`<br><input class="ans" inputmode="decimal" aria-label="الإجابة"> ${it.u}<span class="kk">${it.a} ${it.u}</span>`;
+ if(it.k==='open')body+=`<br><textarea aria-label="إجابتك" rows="2" style="width:100%;font:500 19px Tajawal;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink)"></textarea>`;
+ return `<div class="it"><span class="n">${n}.</span>${body}<span class="mk"></span>${it.m?`<div class="model">${it.k==='open'?'إجابة نموذجية: ':'الحل: '}${it.m}</div>`:''}</div>`;}).join('')}</div>
+ <div class="bar"><button class="main" type="button" data-l="${li}">تحقّق من إجاباتي</button><span class="lres" style="font-weight:800"></span></div></div>`).join('');
+const score={};
+const toNum=v=>parseFloat(String(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.'));
+$('levels').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b)return;const li=+b.dataset.l,lv=$('L'+li),items=[...lv.querySelectorAll('.it')];let ok=0,auto=0;
+ L[li].it.forEach((it,k)=>{const el=items[k],mk=el.querySelector('.mk');
+  if(it.k==='open'){el.classList.add('show');mk.className='mk';mk.textContent='قارن إجابتك بالنموذجية';return;}
+  auto++;let good;
+  if(it.k==='sel')good=[...el.querySelectorAll('select')].every((s,g)=>s.value!==''&&+s.value===it.a[g]);
+  else{const v=toNum(el.querySelector('input').value);good=!isNaN(v)&&Math.abs(v-it.a)<=Math.max(Math.abs(it.a)*0.01,0.01);if(!good)el.classList.add('show');}
+  mk.className='mk '+(good?'ok':'bad');mk.textContent=good?'صحيح':'حاول مرة أخرى';if(good)ok++;});
+ score[li]={ok,auto};lv.querySelector('.lres').textContent=`${ok} من ${auto} صحيحة`;summary();});
+function summary(){let t=0,a=0,lines=[];L.forEach((l,i)=>{if(score[i]){t+=score[i].ok;a+=score[i].auto;lines.push(`${l.h}: ${score[i].ok} من ${score[i].auto}`);}});
+ const p=a?Math.round(t/a*100):0,lvl=p>=85?'متمكّن: فهمت قاعدة باسكال جيداً!':p>=60?'جيد: راجع المشاهد التي أخطأت في أسئلتها.':'تحتاج إلى مراجعة: اقرأ القصة مرة أخرى بهدوء، ثم أعد المحاولة.';
+ $('resTxt').innerHTML=lines.join('<br>')+`<br><strong>المجموع: ${t} من ${a} (${p}%)</strong> · ${lvl}`;}
+$('keyBtn').onclick=()=>{const on=$('levels').classList.toggle('key');$('keyBtn').textContent=on?'إخفاء مفتاح الإجابات':'مفتاح الإجابات للمعلم';};
+}
+</script>
+</body>
+</html>
